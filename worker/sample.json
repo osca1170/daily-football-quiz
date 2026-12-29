@@ -1,0 +1,30 @@
+[
+ [
+  ["Name a 2022 World Cup semi-finalist.","Argentina|France|Croatia|Morocco","World Cup","country"],
+  ["Name a 2018 World Cup semi-finalist.","France|England|Croatia|Belgium","World Cup","country"]
+ ],
+ [
+  ["Name a scorer in the 2014 Champions League final.","Cristiano Ronaldo|Gareth Bale|Sergio Ramos|Marcelo|Diego Godín","Champions League","player"],
+  ["Name a scorer in the 2015 Champions League final.","Neymar|Luis Suárez|Álvaro Morata|Ivan Rakitić","Champions League","player"]
+ ],
+ [
+  ["Name a club promoted to the Premier League in 2023.","Burnley|Sheffield United|Luton Town","Promotion","club"],
+  ["Name a club promoted to the Premier League in 2024.","Leicester City|Southampton|Ipswich Town","Promotion","club"]
+ ],
+ [
+  ["Name a scorer for Spain in the Euro 2012 final.","Fernando Torres|David Silva|Jordi Alba|Juan Mata","Euros","player"],
+  ["Name a scorer in the Euro 2024 final.","Cole Palmer|Nico Williams|Mikel Oyarzabal","Euros","player"]
+ ],
+ [
+  ["Name a country in Group E at the 2022 World Cup.","Germany|Spain|Japan|Costa Rica","Group stage","country"],
+  ["Name a country in Group C at the 2022 World Cup.","Argentina|Mexico|Poland|Saudi Arabia","Group stage","country"]
+ ],
+ [
+  ["Name a Champions League semi-finalist in 2018/19.","Liverpool|Barcelona|Tottenham Hotspur:Spurs|Ajax","Europe","club"],
+  ["Name a Champions League semi-finalist in 2019/20.","Bayern Munich:Bayern|Paris Saint-Germain:PSG|RB Leipzig:Leipzig|Lyon","Europe","club"]
+ ],
+ [
+  ["Name a goalkeeper in England’s 2022 World Cup squad.","Jordan Pickford|Aaron Ramsdale|Nick Pope","Goalkeepers","player"],
+  ["Name a goalkeeper in England’s 2018 World Cup squad.","Jordan Pickford|Nick Pope|Jack Butland","Goalkeepers","player"]
+ ]
+]

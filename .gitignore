@@ -1,0 +1,7 @@
+dist/
+.env*
+.openai/
+*.sqlite*
+node_modules/
+worker/questions.json
+.DS_Store

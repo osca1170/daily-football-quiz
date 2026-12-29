@@ -1,0 +1,7 @@
+{
+  "name":"daily-football-quiz",
+  "private":true,
+  "type":"module",
+  "engines":{"node":">=24"},
+  "scripts":{"build":"node build.mjs","start":"npm run build && node local.mjs","test":"npm run build && node checks.mjs"}
+}
