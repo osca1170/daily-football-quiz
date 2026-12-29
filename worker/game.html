@@ -64,7 +64,11 @@ details[open] summary{margin-bottom:10px}
 #sharing p{font-size:14px;margin:12px 0}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .actions>*{display:grid;place-items:center;min-height:46px;border-radius:12px;padding:8px 4px;background:#ffffff10;font-size:14px;color:white;font-weight:bold;text-decoration:none}
-#send{color:#10132a;background:#ceff45}
+#sharing .playlink{display:flex;align-items:center;gap:10px;margin:2px 0 14px;background:#ffffff0c;border:1px solid #ffffff26;border-radius:14px;padding:10px}
+.playlink a{min-width:0;flex:1;color:white;font-weight:bold;text-decoration:none}
+.playlink a:hover{text-decoration:underline}
+.playlink span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px;color:#c6caff;font-weight:400;margin-top:4px}
+#copy{padding:12px;border-radius:10px;font-size:14px;color:#10132a;background:#ceff45}
 #feedback{display:block;color:#ceff45;margin-top:10px}
 #sharing textarea{width:100%;height:96px}
 .target{background:#ceff4515;border:1px solid #ceff4544;padding:12px;border-radius:12px;color:#ceff45;font-weight:bold;margin:8px 0}
@@ -141,9 +145,9 @@ function sharePanel(){
  const link=location.origin+'/'+(finished?'?beat='+date+'.'+score:'')
  const title=finished?(score===700?'Can you match 700?':'Can you beat '+score+'?'):'Invite a friend'
  const message=finished?'⚽ Kickognito · '+date+'\nI scored '+score+'/700. '+title+'\n'+points.map(x=>['⬛','🟫','🟦','🟩','🟢','🟪','💎','🏆'][rank(x)]).join('')+'\n7 questions. One shot.':'⚽ Try Kickognito with me! Seven football questions, one daily shot. Rarer answers score higher.'
- const full=message+'\n'+link
+ const full=message+'\n\nPlay Kickognito ⚽\n'+link
  const panel=$('#sharing')
- panel.innerHTML='<div class="row"><h2>'+title+'</h2><button aria-label="Close" id="dismiss">×</button></div>'+(finished?'<canvas id="ticket" aria-label="Scorecard with seven round scores and QR code"></canvas>':'')+'<p>'+(finished?'Your scores only. No answers revealed.':'Everyone gets the same seven questions today.')+'</p><div class="actions"><button id="send">'+(navigator.share?'Share challenge ↗':'Copy challenge')+'</button><button id="copy">Copy link</button><a target="_blank" rel="noopener noreferrer" href="https://wa.me/?text='+encodeURIComponent(full)+'">WhatsApp</a>'+(finished?'<button id="save">Save image ↓</button>':'<a target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?text='+encodeURIComponent(full)+'">Post on X</a>')+'</div><small role="status" id="feedback"></small><textarea readonly hidden aria-label="Copy manually"></textarea>'
+ panel.innerHTML='<div class="row"><h2>'+title+'</h2><button aria-label="Close" id="dismiss">×</button></div><div class="playlink"><a href="'+link+'" target="_blank" rel="noopener noreferrer">Play Kickognito ↗<span>'+link+'</span></a><button id="copy">Copy link</button></div>'+(finished?'<canvas id="ticket" aria-label="Scorecard with seven round scores and QR code"></canvas>':'')+'<p>'+(finished?'Share the link so friends can tap to play. Your answers stay private.':'Everyone gets the same seven questions today.')+'</p><div class="actions"><button id="send" style="grid-column:1/-1">'+(navigator.share?'Share link ↗':'Copy invite')+'</button><a target="_blank" rel="noopener noreferrer" href="https://wa.me/?text='+encodeURIComponent(full)+'">WhatsApp</a>'+(finished?'<button id="save">Save image ↓</button>':'<a target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?text='+encodeURIComponent(full)+'">Post on X</a>')+'</div><small role="status" id="feedback"></small><textarea readonly hidden aria-label="Copy manually"></textarea>'
  panel.showModal()
  $('#dismiss').onclick=()=>panel.close()
  const feedback=$('#feedback')
