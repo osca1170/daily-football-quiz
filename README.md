@@ -1,4 +1,4 @@
-# Cult Hero
+# Kickognito
 
 A daily football quiz. Each player gets seven timed questions and 25 seconds per answer. Rarer answers send the ball higher up the leagues. A perfect answer earns the Ballon d’Or.
 

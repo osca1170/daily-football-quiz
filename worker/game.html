@@ -1,10 +1,10 @@
-<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Cult Hero • Daily Football Trivia</title>
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Kickognito • Daily Football Trivia</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#f8faff;background:radial-gradient(ellipse at 50% 0%,#313574 0%,transparent 68%),#090c1d;font:16px Arial,sans-serif;min-height:100svh}
 body:before{content:'';position:fixed;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 34%,#919aff0a 34% 45%,transparent 45%),repeating-linear-gradient(115deg,transparent 0 99px,#adb3ff08 100px 101px);z-index:-1}
 header,nav,section,strong,.row,#score{display:flex;align-items:center;justify-content:space-between;gap:12px}
 header{padding:18px max(5%,(100% - 1100px)/2);border-bottom:1px solid #ffffff18;background:#0a0d21aa}
-strong{gap:6px;font:italic 1000 24px Arial;letter-spacing:-1.4px}b,#gain,#score{color:#ceff45}svg{vertical-align:middle}
+#logo{margin-right:6px}strong{gap:0px;font:italic 1000 24px Arial;letter-spacing:-1.4px}b,#gain,#score{color:#ceff45}svg{vertical-align:middle}
 button,input{font:inherit;border:none;border-radius:14px;color:inherit}button{cursor:pointer;background:transparent;font-weight:700;transition:.15s}button:hover{filter:brightness(1.12);transform:translateY(-2px)}button:focus-visible,input:focus{outline:2px solid #d3ff51;outline-offset:3px}
 nav button{border-radius:50%;width:39px;height:39px;background:#ffffff0e;border:1px solid #ffffff24;font-size:20px}
 main{min-height:calc(100svh - 80px);display:grid;align-content:center;justify-items:center;padding:35px 12px 55px}
@@ -57,8 +57,8 @@ details[open] summary{margin-bottom:10px}
 .t7:before{content:'★ ';font-size:11px}
 @media(max-width:480px){.row{grid-template-columns:20px 1fr 43px;gap:4px 8px}.row small,.row b{grid-row:1/3}.row b{grid-column:3}.row .tier{grid-column:2;justify-self:start;padding:3px 7px}.row .answer{grid-column:2}}
 #reset{margin:14px auto 18px;font-variant-numeric:tabular-nums}</style>
-<header><strong><span id=logo></span>CULT <b>HERO</b></strong><nav><button id=sound aria-label="Toggle sound"></button><button id=stats aria-label="Statistics"></button><button id=help aria-label="How to play">?</button></nav></header>
-<main><h1>Daily challenge</h1><article><section><div style="text-align:left"><span id=round></span><div id=bars></div></div><span id=clock></span><b id=score></b></section><div class=game><p>Loading Cult Hero…</p></div></article></main>
+<header><strong><span id=logo></span>KICK<b>OGNITO</b></strong><nav><button id=sound aria-label="Toggle sound"></button><button id=stats aria-label="Statistics"></button><button id=help aria-label="How to play">?</button></nav></header>
+<main><h1>Daily challenge</h1><article><section><div style="text-align:left"><span id=round></span><div id=bars></div></div><span id=clock></span><b id=score></b></section><div class=game><p>Loading Kickognito…</p></div></article></main>
 <dialog><div id=content></div><button class=go onclick="this.parentNode.close()">BACK TO GAME</button></dialog>
 <script>
 const $=s=>document.querySelector(s)
@@ -76,7 +76,7 @@ let ctx
 function beep(f){if(muted)return;try{if(!ctx)ctx=new AudioContext();let o=ctx.createOscillator(),v=ctx.createGain();o.type='square';o.frequency.value=f;o.connect(v);v.connect(ctx.destination);v.gain.value=.035;v.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.18);o.start();o.stop(ctx.currentTime+.2)}catch{}}
 $('#sound').onclick=()=>{muted=!muted;audioIcon();beep(550)}
 function pop(html){$('#content').innerHTML=html;$('dialog').showModal()}
-$('#help').onclick=()=>pop('<h2>How to play</h2><p>Find the least obvious correct answer to each of seven football questions. You have 25 seconds per question, including retries. Use a full name or surname. Unlisted guesses can be retried. Skipping earns zero.</p><p>Scores estimate rarity from 10 to 100. Club milestones count league matches only. Country milestones count senior internationals, including friendlies. Check the dates above each question. Sources include Premier League statistics, RSSSF international records, Football-Data.co.uk and Understat via Mexwell on Kaggle. Find the Cult Hero in each round for maximum points. All competitions here are men’s senior football.</p><p>One attempt per account each day. Closing the page keeps the clock running. A new selection arrives daily at midnight UTC.</p>')
+$('#help').onclick=()=>pop('<h2>How to play</h2><p>Find the least obvious correct answer to each of seven football questions. You have 25 seconds per question, including retries. Use a full name or surname. Unlisted guesses can be retried. Skipping earns zero.</p><p>Scores estimate rarity from 10 to 100. Club milestones count league matches only. Country milestones count senior internationals, including friendlies. Check the dates above each question. Sources include Premier League statistics, RSSSF international records, Football-Data.co.uk and Understat via Mexwell on Kaggle. Find the rarest answer in each round for maximum points. All competitions here are men’s senior football.</p><p>One attempt per account each day. Closing the page keeps the clock running. A new selection arrives daily at midnight UTC.</p>')
 $('#stats').onclick=()=>{let games=Object.values(gameLog).filter(a=>a.length===7);pop('<h2>Daily stats</h2>Games finished · '+games.length+'<br>Best score · '+Math.max(0,...games.map(a=>a.reduce((s,b)=>s+b[1],0)))+' / 700<p>Saved in this browser</p>')}
 function hud(n){$('#round').textContent='QUESTION '+Math.min(n+1,7)+' / 7';$('#bars').innerHTML=list.map((_,i)=>'<i style="background:'+(i<results.length?results[i][1]?'#57e599':'#ec788a':i===n?'#ffda54':'')+'"></i>').join('');$('#score').innerHTML=cup+' '+total()+' PTS'}
 const divisions=['Sunday League','Non-League','League Two','League One','Championship','Premier League','Champions League',"Ballon d'Or"]
@@ -171,7 +171,7 @@ function breakdownRow([answer,points],index){
 function summary(){
  form.innerHTML='<h2>Full time · '+total()+' / 700</h2><div id="reset" class="eyebrow"></div><div id="curve"></div><details open><summary>Round breakdown</summary>'+results.map(breakdownRow).join('')+'</details><button class=go>SHARE SCORE</button>'
  countdown();compare()
-$('.go').onclick=async()=>{let msg='Cult Hero '+date+' · '+total()+'/700 '+results.map(a=>a[1]>=90?'🟪':a[1]>=60?'🟩':a[1]?'🟨':'⬛').join('');try{await navigator.clipboard.writeText(msg);$('.go').textContent='COPIED!'}catch{pop(msg)}}
+$('.go').onclick=async()=>{let msg='Kickognito '+date+' · '+total()+'/700 '+results.map(a=>a[1]>=90?'🟪':a[1]>=60?'🟩':a[1]?'🟨':'⬛').join('');try{await navigator.clipboard.writeText(msg);$('.go').textContent='COPIED!'}catch{pop(msg)}}
 }
 function intro(){
  form.innerHTML='<div class=intro><div class=hero>'+ball+'</div><div class=eyebrow>7 questions · 25 seconds each</div><h2>How deep is your <b>football IQ?</b></h2><p>One run per day. The rarer your answer, the higher you climb.</p><div class=eyebrow id=reset></div></div><button type=button class=go>'+(results.length?'CONTINUE':'START QUIZ')+' →</button>'

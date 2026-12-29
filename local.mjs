@@ -30,4 +30,4 @@ createServer(async(req,res)=>{
     res.writeHead(500)
     res.end()
   }
-}).listen(port,'127.0.0.1',()=>console.log('Play Cult Hero at '+url))
+}).listen(port,'127.0.0.1',()=>console.log('Play Kickognito at '+url))
