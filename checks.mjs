@@ -48,7 +48,7 @@ clock+=86400000
 assert.equal((await call('one','status')).results.length,0)
 console.log('server tests OK')
 const nodes={},q=k=>nodes[k]??={style:{},querySelectorAll(){return []},focus(){},classList:{add(){},remove(){}}}
-const context={matchMedia:()=>({matches:true}),performance,document:{querySelector:q},console,Date,localStorage:{},setInterval(){},clearInterval(){},AbortSignal,fetch:async(url,opts)=>worker.fetch(new Request('https://test/daily',{...opts,headers:{'oai-authenticated-user-id':'client'}}),{DB})}
+const context={URLSearchParams,matchMedia:()=>({matches:true}),performance,document:{querySelector:q},console,Date,localStorage:{},setInterval(){},clearInterval(){},AbortSignal,fetch:async(url,opts)=>worker.fetch(new Request('https://test/daily',{...opts,headers:{'oai-authenticated-user-id':'client'}}),{DB})}
 runInNewContext(readFileSync('worker/game.html','utf8').split('<script>')[1].split('</script>')[0],context)
 const wait=()=>new Promise(r=>setTimeout(r,15))
 await wait()
@@ -62,3 +62,15 @@ for(let i=0;i<7;i++){
 q('.go').onclick();await wait()
 assert(q('.game').innerHTML.includes('Full time'))
 console.log(q('#reset').textContent)
+
+const guest=crypto.randomUUID()
+const visit=async(id,action='status',round=0)=>await (await worker.fetch(new Request('https://test/daily',{method:'POST',body:JSON.stringify({guest:id,day:day(),round,action,skip:true})}),{DB})).json()
+assert.equal((await visit(guest)).results.length,0)
+for(let i=0;i<7;i++){
+ const start=await visit(guest,'start',i)
+ assert.equal((await visit(guest)).deadline,start.deadline)
+ assert.equal((await visit(guest,'answer',i)).results.length,i+1)
+}
+assert.equal((await visit(guest,'start')).question,null)
+assert.equal((await visit(crypto.randomUUID())).results.length,0)
+console.log('Guest run and replay checks passed')

@@ -45,12 +45,20 @@ function schedule(day){
 }
 export default {async fetch(request,env){
  const path=new URL(request.url).pathname
- if(path==='/')return new Response(html,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store'}})
+ if(path==='/'){
+  const goal=new URL(request.url).searchParams.get('beat')||''
+  const [date,score]=goal.split('.')
+  const valid=/^\d{4}-\d\d-\d\d\.\d{1,3}$/.test(goal)&&date===new Date().toISOString().slice(0,10)&&Number(score)<=700
+  const title=Number(score)===700?'Can you match 700?':'Can you beat '+Number(score)+' points?'
+  const page=valid?html.replace('Kickognito • Daily football challenge','Kickognito • '+title):html
+  return new Response(page,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store'}})
+ }
  if(path!='/daily'||request.method!=='POST')return new Response('',{status:404})
- const uid=request.headers.get('oai-authenticated-user-id')
- if(!uid)return new Response('',{status:401})
  const body=await request.json().catch(()=>null)
  if(!body)return new Response('',{status:400})
+ const guest=typeof body.guest==='string'&&/^[a-f0-9-]{36}$/.test(body.guest)?'guest:'+body.guest:null
+ const uid=request.headers.get('oai-authenticated-user-id')||guest
+ if(!uid)return new Response('',{status:400})
  const now=Date.now(),day=new Date(now).toISOString().slice(0,10),deck=schedule(day)
  const db=env.DB
  const sql=(s,...args)=>db.prepare(s).bind(...args)

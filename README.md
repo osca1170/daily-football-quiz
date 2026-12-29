@@ -27,4 +27,4 @@ Each of seven pools supplies one question per day. A question contains the promp
 - `build.mjs` creates the server module in `dist/server/index.js`.
 - `local.mjs` provides a loopback-only development server with a SQLite adapter.
 
-The live site is deployed separately. Production requires a Worker with a D1 database bound as `DB` and a trusted authentication layer that sets `oai-authenticated-user-id` and strips any client-supplied copy. Keep the compiled bundle server-side. GitHub Pages alone cannot run the backend.
+The live site is deployed separately. Production uses a Worker with a D1 database bound as `DB`. Anonymous players use a random browser ID. A trusted platform may supply `oai-authenticated-user-id` for signed-in visitors. Strip client-supplied copies of that header. Keep the compiled bundle server-side. GitHub Pages alone cannot run the backend.
